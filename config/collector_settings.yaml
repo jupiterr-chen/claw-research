@@ -1,0 +1,44 @@
+# config/collector_settings.yaml
+# 各采集器的行为参数
+
+financials:
+  provider: "yfinance"           # yfinance | akshare | futu
+  hk_provider: "akshare"        # 港股专用 provider
+  default_period: "5y"           # 历史数据默认拉取周期
+  fields:
+    - financials
+    - balance_sheet
+    - cashflow
+    - info
+    - history
+  cache_ttl: 86400               # 24h（秒）
+  request_delay: 1.5             # 请求间隔（秒）
+
+filings:
+  provider: "sec_edgar"
+  filing_types:
+    - "10-K"
+    - "10-Q"
+    - "8-K"
+  max_filings_per_type: 5        # 每种类型最多下载几份
+  cache_ttl: 604800              # 7d
+
+news:
+  provider: "newsapi"
+  lookback_days: 30              # 拉取最近 N 天新闻
+  max_articles_per_company: 50
+  cache_ttl: 3600                # 1h
+  keywords_template:
+    - "{company_name}"
+    - "{ticker}"
+    - "{company_name} AI"
+    - "{company_name} earnings"
+
+patents:
+  provider: "google_patents_scrape"
+  enabled: false                 # 第二阶段启用
+  cache_ttl: 604800
+
+supply_chain:
+  provider: "manual"             # 暂时手动维护
+  enabled: false                 # 第二阶段启用

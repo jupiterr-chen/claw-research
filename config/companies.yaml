@@ -1,0 +1,91 @@
+# config/companies.yaml
+# 目标公司配置清单
+# 新增公司只需在此文件追加条目，采集器自动覆盖
+
+us_stocks:
+  - ticker: "NVDA"
+    name: "NVIDIA Corporation"
+    sector: "ai_chips"
+    exchange: "NASDAQ"
+    value_chain_position: "chip_designer"
+    priority: 1
+
+  - ticker: "GOOGL"
+    name: "Alphabet Inc."
+    sector: "cloud_ai"
+    exchange: "NASDAQ"
+    value_chain_position: "foundation_model_cloud"
+    priority: 1
+
+  - ticker: "MSFT"
+    name: "Microsoft Corporation"
+    sector: "cloud_ai"
+    exchange: "NASDAQ"
+    value_chain_position: "cloud_saas"
+    priority: 1
+
+  - ticker: "AMZN"
+    name: "Amazon.com Inc."
+    sector: "cloud_ai"
+    exchange: "NASDAQ"
+    value_chain_position: "cloud_infrastructure"
+    priority: 1
+
+  - ticker: "TSM"
+    name: "Taiwan Semiconductor Manufacturing"
+    sector: "semiconductor_foundry"
+    exchange: "NYSE"
+    value_chain_position: "chip_manufacturer"
+    priority: 1
+
+hk_stocks:
+  - ticker: "00700.HK"
+    name: "腾讯控股"
+    name_en: "Tencent Holdings"
+    sector: "social_cloud"
+    exchange: "HKEX"
+    value_chain_position: "platform_cloud"
+    priority: 1
+
+  - ticker: "09988.HK"
+    name: "阿里巴巴"
+    name_en: "Alibaba Group"
+    sector: "ecommerce_cloud"
+    exchange: "HKEX"
+    value_chain_position: "platform_cloud"
+    priority: 1
+
+  - ticker: "01810.HK"
+    name: "小米集团"
+    name_en: "Xiaomi Corporation"
+    sector: "consumer_iot"
+    exchange: "HKEX"
+    value_chain_position: "device_ecosystem"
+    priority: 2
+
+  - ticker: "03690.HK"
+    name: "美团"
+    name_en: "Meituan"
+    sector: "o2o_ai"
+    exchange: "HKEX"
+    value_chain_position: "application"
+    priority: 2
+
+  - ticker: "09888.HK"
+    name: "百度"
+    name_en: "Baidu Inc."
+    sector: "search_ai"
+    exchange: "HKEX"
+    value_chain_position: "foundation_model"
+    priority: 2
+
+# ── 字段说明 ──────────────────────────────────────────────────
+# sector: ai_chips | cloud_ai | semiconductor_foundry | social_cloud |
+#         ecommerce_cloud | consumer_iot | o2o_ai | search_ai
+#
+# value_chain_position（对应方法论 3.2 AI价值链）:
+#   chip_designer | chip_manufacturer | foundation_model |
+#   foundation_model_cloud | cloud_infrastructure | cloud_saas |
+#   platform_cloud | device_ecosystem | application
+#
+# priority: 1=核心覆盖  2=补充覆盖
